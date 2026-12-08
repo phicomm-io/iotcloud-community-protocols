@@ -270,6 +270,9 @@
           ]
         }
       }
+    },
+    "power_sample": {
+      "$ref": "power-sample.schema.json"
     }
   },
   "additionalProperties": false,

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "schema": "power-sample",
+      "name": "S30M low-load sample",
+      "data": {
+        "watts": 1.4,
+        "age_ms": 12000,
+        "report_interval_ms": 15000
+      },
+      "valid": true
+    },
+    {
+      "schema": "power-sample",
+      "name": "TC1 zero reading",
+      "data": {
+        "watts": 0,
+        "age_ms": 100,
+        "report_interval_ms": 5000
+      },
+      "valid": true
+    },
+    {
+      "schema": "power-sample",
+      "name": "unavailable sample",
+      "data": {
+        "watts": null,
+        "age_ms": null,
+        "report_interval_ms": 5000
+      },
+      "valid": true
+    },
+    {
+      "schema": "power-sample",
+      "name": "missing sample age",
+      "data": {
+        "watts": 1.4,
+        "age_ms": null,
+        "report_interval_ms": 15000
+      },
+      "valid": false
+    },
+    {
+      "schema": "power-sample",
+      "name": "zero interval",
+      "data": {
+        "watts": 1.4,
+        "age_ms": 100,
+        "report_interval_ms": 0
+      },
+      "valid": false
+    }
+  ]
+}
