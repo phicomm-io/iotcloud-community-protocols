@@ -320,3 +320,9 @@ Check application payload size against the actual next OTA partition, independen
 | `hub` requests conversion to `full` | No conversion endpoint on Hub; reject cross-variant ordinary uploads because Hub's larger configuration is incompatible |
 
 Conversion preserves the partition table and ordinary configuration, including shared Wi-Fi, MQTT and device Web passwords. Initial Hub setup requires the original device Web password only when one exists; the separate local owner password requirements remain unchanged. HAP defaults off. Installing the image neither creates a local owner nor completes HomeKit pairing. Conversion does not enlarge OTA slots: a factory 1.5 MiB slot still rejects larger images. HTTP 202 confirms verification and a scheduled reboot; reconnect and read `info` / `status` with `firmware_variant:"hub"` to establish that Hub is running.
+
+### TC1 and S30M-V1B power display
+
+Successful `power.get` responses may include a `power_sample` object when `capabilities.get` advertises `power_sample: true`. It carries `watts`, the actual sample `age_ms` at encoding, and the expected `report_interval_ms` for this reading. Null watts and age explicitly revoke the previous reading. A measured 0 W is valid.
+
+The dashboard displays watts while `age_ms + elapsed_since_receipt < 2 * report_interval_ms`. Repeated queries and publications carry the actual advancing age. The interval describes the power reading cadence, independent of the configured Home Assistant publication frequency. Existing `power_watts` and metering fields retain their validity rules.
