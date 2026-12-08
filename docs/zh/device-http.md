@@ -322,3 +322,9 @@ X-IoTCloud-Confirm: full-to-hub
 | `hub` 请求转换为 `full` | Hub 不提供转换接口，普通接口拒绝跨 variant；Hub 大配置与 Full 不兼容 |
 
 转换不改写分区表或普通配置，保留共用的 Wi-Fi、MQTT 和设备 Web 密码。首次 Hub 初始化仅在已有设备 Web 密码时要求原密码认证；独立本地 owner 密码要求不变，HAP 默认关闭；安装新镜像不等于已创建本地 owner 或完成 HomeKit 配对。转换也不扩大 OTA 槽：原厂 1.5 MiB 槽仍不能接受超出该容量的镜像。HTTP 202 只确认校验通过并安排重启；重新连接后，读取 `info` / `status` 的 `firmware_variant:"hub"` 才能确认 Hub 已运行。
+
+### TC1 和 S30M-V1B 功率显示
+
+`capabilities.get` 返回 `power_sample: true` 时，成功的 `power.get` 响应可带 `power_sample`。其中 `watts` 为功率，`age_ms` 为编码时的实际样本年龄，`report_interval_ms` 为此读数的预期上报周期。功率和年龄同时为 null 时立即清除旧读数。实测 0 W 是有效读数。
+
+当前端计算出 `age_ms + 接收后经过时间 >= 2 * report_interval_ms` 时显示破折号。重复查询和上报携带递增的实际样本年龄。该周期描述功率读数更新频率，独立于 Home Assistant 发布频率配置。原有 `power_watts` 和计量字段仍按各自的有效性规则处理。

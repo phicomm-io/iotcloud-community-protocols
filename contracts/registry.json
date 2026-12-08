@@ -27,6 +27,10 @@
       ],
       "verification": [
         "firmware/DAIKIN/tests/test_ota_identity.py"
+      ],
+      "artifacts": [
+        "contracts/schemas/power-sample.schema.json",
+        "contracts/examples/power-sample.json"
       ]
     },
     {
